@@ -154,10 +154,7 @@ def _print_json(value: Any) -> None:
 
 def _friendly_error(exc: BaseException) -> str:
     if isinstance(exc, ImportError):
-        return (
-            "hidapi is not available. Install libhidapi (Linux) or the "
-            "'hidapi' Python package (Windows), then restart the widget."
-        )
+        return "hidapi is not available. Install libhidapi, then restart the widget."
 
     message = str(exc).strip() or exc.__class__.__name__
     if getattr(exc, "errno", None) in (errno.EACCES, errno.EPERM) or "permission" in message.lower():

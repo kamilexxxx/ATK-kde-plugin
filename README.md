@@ -1,9 +1,9 @@
 # ATK Meter
 
-Battery level of **ATK / VXE / VGN / MADLIONS** wireless mice, shown in the
-Windows system tray and in the **KDE Plasma 6** panel.
+> **Vibe coded.** This project was built with AI assistance.
 
-![Windows tray](images/screenshot.png)
+Battery level of **ATK / VXE / VGN / MADLIONS** wireless mice in the
+**KDE Plasma 6** panel.
 
 ## Features
 
@@ -11,7 +11,7 @@ Windows system tray and in the **KDE Plasma 6** panel.
 - Popup with battery state, charging state and time since the last full charge.
 - Configurable poll interval and appearance.
 - Native KDE Plasma 6 configuration page.
-- Shared protocol layer for the Windows tray and the Plasma widget.
+- Three ATK HID protocol families: Nordic, ATK Zero and BITMOUSE/NearLink.
 - Works without the Python `hid` package on Linux by using `libhidapi` through
   a small `ctypes` wrapper.
 - No network access, no telemetry and no background daemon. The helper runs
@@ -19,7 +19,7 @@ Windows system tray and in the **KDE Plasma 6** panel.
 
 ## Supported devices
 
-The same device table is used by the Windows tray and the Plasma widget.
+The widget auto-detects these models:
 
 | Model | USB ID (wireless / wired) | Protocol |
 | --- | --- | --- |
@@ -123,23 +123,6 @@ python3 atk_meter_helper.py --version
 The helper prints one JSON object. `connected: false` with no error only means
 that no supported mouse is currently plugged in. A permission problem is
 reported in the `error` field.
-
-## Windows tray
-
-The original Windows tray application is still included.
-
-```powershell
-pip install -r requirements.txt
-python atk_tray.py
-```
-
-Rename `atk_tray.py` to `atk_tray.pyw` if you do not want a console window. The
-poll rate and colors are configured with the variables at the top of
-`atk_tray.py`.
-
-To build a Windows release folder, install [uv](https://docs.astral.sh/uv/) and
-run `python make_release.py` from the repository root. The script produces an
-`ATK_tray` directory with a standalone executable.
 
 ## Battery life and polling
 
@@ -252,8 +235,7 @@ qmllint -I /usr/lib/qt6/qml \
 ### Project layout
 
 ```text
-atk_tray.py                 Windows system-tray application
-models.py                   device table and HID protocols (shared)
+models.py                   device table and HID protocols
 hid_compat.py               ctypes fallback for libhidapi
 atk_meter_helper.py         JSON backend used by the Plasma widget
 plasmoid/                   KDE Plasma 6 package
@@ -274,12 +256,8 @@ self-contained.
 
 MIT — see [LICENSE](LICENSE).
 
-The Windows tray application and the original device/protocol work are based on
-the [ATK Tray project](https://github.com/Fan4Metal/ATK_tray). Protocol 3
-(BITMOUSE/NearLink) was implemented with
-reference to the `atk_bitmouse` provider from HaloBattery and the
+The device/protocol work is based on the
+[ATK Tray project](https://github.com/Fan4Metal/ATK_tray). Protocol 3
+(BITMOUSE/NearLink) was implemented with reference to the `atk_bitmouse`
+provider from HaloBattery and the
 [Fan4Metal/mouse_tray](https://github.com/Fan4Metal/mouse_tray) project.
-# ATK-kde-plugin
-# ATK-kde-plugin
-# ATK-kde-plugin
-# ATK-kde-plugin
