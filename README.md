@@ -62,7 +62,7 @@ package.
 ### Install
 
 ```bash
-git clone <your-repository-url> atk-meter
+git clone https://github.com/kamilexxxx/ATK-kde-plugin atk-meter
 cd atk-meter
 ./install_plasma.sh --udev
 ```
