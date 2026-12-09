@@ -1,0 +1,4 @@
+Pillow
+wxPython
+hidapi
+pyinstaller

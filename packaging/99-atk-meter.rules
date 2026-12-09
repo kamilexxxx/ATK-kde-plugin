@@ -1,0 +1,11 @@
+# ATK / VXE / VGN / MADLIONS wireless mice
+#
+# Give the logged-in desktop user access to the vendor HID collections used
+# for battery reads.  Install with:
+#
+#   sudo install -Dm644 packaging/99-atk-meter.rules /etc/udev/rules.d/99-atk-meter.rules
+#   sudo udevadm control --reload-rules
+#   sudo udevadm trigger --subsystem-match=hidraw
+#
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="373b", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3554", TAG+="uaccess"
